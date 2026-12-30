@@ -8,7 +8,7 @@
 	let { data } = $props();
 
 	const t = now();
-	const greet = greeting(t.hour);
+	const greet = greeting(t.hour, t.date);
 	const month = t.month - 1;
 	const season = month < 2 || month === 11 ? 'kahvi' : month < 5 ? 'lamppu' : month < 8 ? 'kissa' : 'kahvi';
 </script>

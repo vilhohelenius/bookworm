@@ -83,5 +83,16 @@ export function now(d = new Date()) {
 	return { year: Number(p.year), month: Number(p.month), hour: Number(p.hour), date: `${p.year}-${p.month}-${p.day}` };
 }
 
-export const greeting = (hour: number) =>
-	hour < 5 ? 'Vielä yksi luku?' : hour < 10 ? 'Hyvää huomenta!' : hour < 17 ? 'Hyvää päivää!' : hour < 22 ? 'Hyvää iltaa!' : 'Vielä yksi luku?';
+const GREETINGS = {
+	night: ['Vielä yksi luku?', 'Yökyöpeli lukee!', 'Sivuja kuunvalossa?'],
+	morning: ['Aamukahvi ja kirja?', 'Huomenta, lukumato!', 'Aamun ensimmäinen sivu?'],
+	day: ['Lukutauko?', 'Sivu kerrallaan!', 'Päivän luku odottaa!'],
+	evening: ['Iltasatu odottaa!', 'Iltalukemisen aika?', 'Peiton alle ja kirja käteen!']
+};
+
+/** A playful greeting for the hour; the date picks one of a few so it varies by day but not by reload. */
+export function greeting(hour: number, date = '') {
+	const list = hour < 5 || hour >= 22 ? GREETINGS.night : hour < 10 ? GREETINGS.morning : hour < 17 ? GREETINGS.day : GREETINGS.evening;
+	const seed = [...date].reduce((n, c) => n + c.charCodeAt(0), 0);
+	return list[seed % list.length];
+}

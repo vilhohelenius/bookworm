@@ -38,9 +38,10 @@ console.log('validate: ok');
 // Finnish time, whatever the machine's zone: 23:40 UTC on 31 Dec is already 01:40 on 1 Jan in Helsinki.
 import { greeting, now } from '#lib/app.ts';
 assert.deepEqual(now(new Date('2026-12-31T23:40:00Z')), { year: 2027, month: 1, hour: 1, date: '2027-01-01' });
-assert.equal(greeting(1), 'Vielä yksi luku?');
-assert.equal(greeting(7), 'Hyvää huomenta!');
-assert.equal(greeting(12), 'Hyvää päivää!');
-assert.equal(greeting(19), 'Hyvää iltaa!');
-assert.equal(greeting(23), 'Vielä yksi luku?');
+const g = (h: number, d = '2027-01-01') => greeting(h, d);
+assert.ok(['Vielä yksi luku?', 'Yökyöpeli lukee!', 'Sivuja kuunvalossa?'].includes(g(1)));
+assert.ok(['Vielä yksi luku?', 'Yökyöpeli lukee!', 'Sivuja kuunvalossa?'].includes(g(23)));
+assert.ok(g(7).length && g(12).length && g(19).length);
+assert.equal(g(12), g(12)); // same day, same greeting
+assert.equal(new Set(['2027-01-01', '2027-01-02', '2027-01-03'].map((d) => g(12, d))).size, 3); // varies by day
 console.log('time: ok');
