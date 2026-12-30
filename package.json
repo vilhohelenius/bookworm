@@ -14,7 +14,7 @@
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-		"test": "node src/lib/server/validate.test.ts",
+		"test": "node src/lib/server/validate.test.ts && node src/lib/server/search.test.ts",
 		"db:migrate": "cf d1 migrations apply beecf996-945d-4c64-b7a1-b539fa2679df",
 		"db:migrate:local": "cf d1 migrations apply beecf996-945d-4c64-b7a1-b539fa2679df --local",
 		"deploy": "npm run db:migrate && cf deploy"
