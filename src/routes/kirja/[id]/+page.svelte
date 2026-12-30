@@ -111,7 +111,7 @@
 {/if}
 
 <style>
-	.added { display: flex; align-items: center; gap: 0.6rem; font-weight: 800; background: var(--sage); }
+	.added { color: var(--ink); display: flex; align-items: center; gap: 0.6rem; font-weight: 800; background: var(--sage); }
 	.book { display: grid; grid-template-columns: minmax(110px, 200px) 1fr; gap: 1.4rem; align-items: start; }
 	.info p { margin: 0.2rem 0; }
 	.info h1 { margin-top: 0.5rem; }

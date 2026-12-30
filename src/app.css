@@ -8,6 +8,7 @@
 	--lavender: #cfc4e3;
 	--rose: #e9b8be;
 	--text: #4a3f3a;
+	--ink: #4a3f3a; /* text on pastel fills, same in both themes */
 	--muted: #7d6f68;
 	--line: #eadfd3;
 	--radius: 18px;
@@ -15,6 +16,18 @@
 	--font-head: 'Fraunces', Georgia, serif;
 	--font-body: 'Nunito', system-ui, sans-serif;
 	color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #26211f;
+		--surface: #322b28;
+		--text: #f3e9df;
+		--muted: #b8a89e;
+		--line: #4a403b;
+		--shadow: 0 2px 0 #1c1817, 0 6px 18px rgb(0 0 0 / 0.25);
+		color-scheme: dark;
+	}
 }
 
 * { box-sizing: border-box; }
@@ -58,7 +71,7 @@ a { color: inherit; }
 	border: 2px solid var(--text);
 	border-radius: 999px;
 	background: var(--peach);
-	color: var(--text);
+	color: var(--ink);
 	font: 700 0.95rem var(--font-body);
 	text-decoration: none;
 	cursor: pointer;
@@ -66,7 +79,7 @@ a { color: inherit; }
 	transition: transform 0.08s, box-shadow 0.08s;
 }
 .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--text); }
-.btn.ghost { background: var(--surface); }
+.btn.ghost { background: var(--surface); color: var(--text); }
 .btn.small { min-height: 36px; padding: 0.3em 0.9em; font-size: 0.85rem; }
 .btn.danger { background: var(--rose); }
 
@@ -96,6 +109,7 @@ textarea { min-height: 7em; resize: vertical; }
 	font-size: 0.78rem;
 	font-weight: 700;
 	background: var(--yellow);
+	color: var(--ink);
 }
 
 .grid {

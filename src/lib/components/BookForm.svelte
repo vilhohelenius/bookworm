@@ -238,7 +238,7 @@
 		display: inline-block; padding: 0.45em 1em; border-radius: 999px; border: 2px solid var(--line);
 		background: var(--surface); font-weight: 700; cursor: pointer;
 	}
-	.pill input:checked + span { background: var(--yellow); border-color: var(--text); }
+	.pill input:checked + span { background: var(--yellow); border-color: var(--text); color: var(--ink); }
 	.pill input:focus-visible + span { outline: 3px solid var(--peach-dark); outline-offset: 2px; }
 
 	.toggle { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; margin-bottom: 0.8rem; cursor: pointer; }

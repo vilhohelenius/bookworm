@@ -20,7 +20,7 @@
 
 <div class="shell">
 	<nav aria-label="Päävalikko">
-		<a class="brand" href="/"><Illustration name="mato" size={40} /> <span>{APP_NAME}</span></a>
+		<a class="brand" href="/"><img src="/icons/icon.svg" alt="" width="40" height="40" class="logo" /> <span>{APP_NAME}</span></a>
 		<ul>
 			{#each nav as n (n.href)}
 				<li>
@@ -45,6 +45,7 @@
 		padding-bottom: env(safe-area-inset-bottom);
 	}
 	.brand { display: none; }
+	.logo { border-radius: 10px; }
 	ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-around; }
 	li { flex: 1; }
 	ul a {
@@ -53,8 +54,8 @@
 	}
 	.icon { font-size: 1.25rem; line-height: 1.2; width: 2.2rem; text-align: center; border-radius: 999px; }
 	a[aria-current='page'] { color: var(--text); }
-	a[aria-current='page'] .icon { background: var(--yellow); }
-	a.add .icon { background: var(--peach); border: 2px solid var(--text); font-weight: 800; }
+	a[aria-current='page'] .icon { background: var(--yellow); color: var(--ink); }
+	a.add .icon { background: var(--peach); color: var(--ink); border: 2px solid var(--text); font-weight: 800; }
 
 	@media (min-width: 800px) {
 		.shell { display: grid; grid-template-columns: 220px 1fr; }

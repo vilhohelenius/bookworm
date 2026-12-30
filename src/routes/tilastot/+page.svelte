@@ -132,7 +132,7 @@
 	.head :global(.filters) { margin: 0; }
 	section { margin-top: 1.4rem; }
 	.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.8rem; margin-top: 1rem; }
-	.tile { border-radius: var(--radius); padding: 1rem; display: flex; flex-direction: column; border: 2px solid var(--text); box-shadow: 0 3px 0 var(--text); font-weight: 700; }
+	.tile { color: var(--ink); border-radius: var(--radius); padding: 1rem; display: flex; flex-direction: column; border: 2px solid var(--text); box-shadow: 0 3px 0 var(--text); font-weight: 700; }
 	.n { font: 600 2rem var(--font-head); }
 	.goal { display: flex; gap: 1rem; align-items: center; }
 	.goal-body { flex: 1; }
