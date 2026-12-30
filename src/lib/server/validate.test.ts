@@ -40,7 +40,7 @@ import { greeting, now } from '#lib/app.ts';
 assert.deepEqual(now(new Date('2026-12-31T23:40:00Z')), { year: 2027, month: 1, hour: 1, date: '2027-01-01' });
 assert.equal(greeting(1), 'Vielä yksi luku?');
 assert.equal(greeting(7), 'Hyvää huomenta!');
-assert.equal(greeting(12), 'Hei!');
+assert.equal(greeting(12), 'Hyvää päivää!');
 assert.equal(greeting(19), 'Hyvää iltaa!');
 assert.equal(greeting(23), 'Vielä yksi luku?');
 console.log('time: ok');

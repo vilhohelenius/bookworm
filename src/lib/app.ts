@@ -84,4 +84,4 @@ export function now(d = new Date()) {
 }
 
 export const greeting = (hour: number) =>
-	hour < 5 ? 'Vielä yksi luku?' : hour < 10 ? 'Hyvää huomenta!' : hour < 17 ? 'Hei!' : hour < 22 ? 'Hyvää iltaa!' : 'Vielä yksi luku?';
+	hour < 5 ? 'Vielä yksi luku?' : hour < 10 ? 'Hyvää huomenta!' : hour < 17 ? 'Hyvää päivää!' : hour < 22 ? 'Hyvää iltaa!' : 'Vielä yksi luku?';
