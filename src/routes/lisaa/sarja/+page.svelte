@@ -81,7 +81,7 @@
 <form class="card search" onsubmit={search} role="search">
 	<label for="q">Sarjan nimi</label>
 	<div class="row">
-		<input id="q" bind:value={q} placeholder="esim. Harry Hole" autocomplete="off" />
+		<input id="q" bind:value={q} placeholder="esim. Harry Potter" autocomplete="off" />
 		<button class="btn" disabled={searching}>{searching ? 'Haetaan…' : 'Hae'}</button>
 	</div>
 	<p class="muted small">Sarjatiedot tulevat Finnasta (suomalaiset kirjastot). Puuttuvat osat voit lisätä listaan itse.</p>
