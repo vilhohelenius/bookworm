@@ -1,8 +1,9 @@
 import { fail } from '@sveltejs/kit';
+import { now as nowFi } from '#lib/app.ts';
 import { getGoal, setGoal, stats } from '#lib/server/books.ts';
 
 export const load = async ({ locals, url }) => {
-	const now = new Date().getFullYear();
+	const now = nowFi().year;
 	const y = url.searchParams.get('v');
 	const year = y === 'kaikki' ? null : Number(y) || now;
 	const [s, goal] = await Promise.all([stats(locals.user, year), year ? getGoal(locals.user, year) : null]);

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { GENRES, STATUSES, type Book, type Status } from '#lib/app.ts';
+	import { GENRES, STATUSES, now, type Book, type Status } from '#lib/app.ts';
 	import Cover from './Cover.svelte';
 	import RatingInput from './RatingInput.svelte';
 
@@ -49,7 +49,7 @@
 		document.getElementById('title')?.focus();
 	}
 
-	const today = () => new Date().toISOString().slice(0, 10);
+	const today = () => now().date;
 	const showDates = $derived(v.status !== 'tbr');
 	const showReview = $derived(v.status === 'read' || v.status === 'dnf');
 </script>

@@ -1,4 +1,5 @@
 import { error, fail, redirect } from '@sveltejs/kit';
+import { now } from '#lib/app.ts';
 import { deleteBook, getBook, listBooks, parseBook, updateBook } from '#lib/server/books.ts';
 
 const id = (s: string) => {
@@ -14,7 +15,7 @@ export const load = async ({ locals, params }) => {
 	return { book, siblings: siblings.filter((b) => b.id !== book.id) };
 };
 
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => now().date;
 
 export const actions = {
 	save: async ({ request, locals, params }) => {

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
-	import { STATUSES, fmtDate, genre } from '#lib/app.ts';
+	import { STATUSES, fmtDate, genre, now } from '#lib/app.ts';
 	import BookCard from '#lib/components/BookCard.svelte';
 	import BookForm from '#lib/components/BookForm.svelte';
 	import Confetti from '#lib/components/Confetti.svelte';
@@ -27,7 +27,7 @@
 		prevStatus = b.status;
 	});
 
-	const today = new Date().toISOString().slice(0, 10);
+	const today = now().date;
 	const dates = $derived(
 		b.started_on && b.finished_on
 			? `${fmtDate(b.started_on)} – ${fmtDate(b.finished_on)}`

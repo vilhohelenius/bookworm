@@ -69,3 +69,19 @@ export const fmtDate = (d: string | null) => {
  */
 export const coverSrc = (url: string) =>
 	/^https:\/\/(api\.|www\.)?finna\.fi\//.test(url) ? `/api/cover?u=${encodeURIComponent(url)}` : url;
+
+// ponytail: one fixed time zone (the app's users are in Finland); store a per-user zone if that changes.
+const TZ = 'Europe/Helsinki';
+
+/** Current Finnish date and hour, the same on the server (UTC) and in the browser. */
+export function now(d = new Date()) {
+	const p = Object.fromEntries(
+		new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' })
+			.formatToParts(d)
+			.map((x) => [x.type, x.value])
+	);
+	return { year: Number(p.year), month: Number(p.month), hour: Number(p.hour), date: `${p.year}-${p.month}-${p.day}` };
+}
+
+export const greeting = (hour: number) =>
+	hour < 5 ? 'Vielä yksi luku?' : hour < 10 ? 'Hyvää huomenta!' : hour < 17 ? 'Hei!' : hour < 22 ? 'Hyvää iltaa!' : 'Vielä yksi luku?';

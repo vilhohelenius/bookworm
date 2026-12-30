@@ -1,4 +1,4 @@
-import { GENRES, STATUSES, type Book, type Status } from '#lib/app.ts';
+import { GENRES, STATUSES, now, type Book, type Status } from '#lib/app.ts';
 
 export type BookInput = Omit<Book, 'id' | 'created_at'>;
 
@@ -44,7 +44,7 @@ export function parseBook(form: FormData): { errors: Record<string, string> } | 
 	const finished_on = date('finished_on');
 	if (started_on && finished_on && finished_on < started_on) errors.finished_on = 'Lopetus ei voi olla ennen aloitusta.';
 
-	const thisYear = new Date().getFullYear();
+	const thisYear = now().year;
 	let read_year = num('read_year', 1900, thisYear + 1);
 	if (finished_on) read_year = Number(finished_on.slice(0, 4));
 

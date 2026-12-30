@@ -34,3 +34,13 @@ assert.deepEqual(errs({ started_on: '2025-02-01', finished_on: '2025-01-01' }), 
 assert.deepEqual(errs({ finished_on: '1.1.2025' }), ['finished_on']);
 
 console.log('validate: ok');
+
+// Finnish time, whatever the machine's zone: 23:40 UTC on 31 Dec is already 01:40 on 1 Jan in Helsinki.
+import { greeting, now } from '#lib/app.ts';
+assert.deepEqual(now(new Date('2026-12-31T23:40:00Z')), { year: 2027, month: 1, hour: 1, date: '2027-01-01' });
+assert.equal(greeting(1), 'Vielä yksi luku?');
+assert.equal(greeting(7), 'Hyvää huomenta!');
+assert.equal(greeting(12), 'Hei!');
+assert.equal(greeting(19), 'Hyvää iltaa!');
+assert.equal(greeting(23), 'Vielä yksi luku?');
+console.log('time: ok');

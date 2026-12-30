@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { MONTHS } from '#lib/app.ts';
+	import { MONTHS, greeting, now } from '#lib/app.ts';
 	import BookCard from '#lib/components/BookCard.svelte';
 	import Cover from '#lib/components/Cover.svelte';
 	import Illustration from '#lib/components/Illustration.svelte';
@@ -7,15 +7,15 @@
 
 	let { data } = $props();
 
-	const hour = new Date().getHours();
-	const greeting = hour < 10 ? 'Hyvää huomenta!' : hour < 17 ? 'Hei!' : hour < 22 ? 'Hyvää iltaa!' : 'Vielä yksi luku?';
-	const month = new Date().getMonth();
+	const t = now();
+	const greet = greeting(t.hour);
+	const month = t.month - 1;
 	const season = month < 2 || month === 11 ? 'kahvi' : month < 5 ? 'lamppu' : month < 8 ? 'kissa' : 'kahvi';
 </script>
 
 <header class="hero">
 	<div>
-		<h1>{greeting}</h1>
+		<h1>{greet}</h1>
 		<p class="muted">
 			Olet lukenut vuonna {data.year} <strong class="big">{data.done}</strong>
 			{data.done === 1 ? 'kirjan' : 'kirjaa'}{data.goal ? ` tavoitteesta ${data.goal}` : ''}.
