@@ -163,13 +163,15 @@ export async function bookCard(b: Book): Promise<Blob> {
 	ctx.font = `800 34px ${BODY}`;
 	ctx.fillText(b.status === 'dnf' ? 'JÄI KESKEN' : 'LUETTU', W / 2, 110);
 
-	const cw = 400, ch = 600;
+	// A review needs room, so the cover shrinks a bit when there is one.
+	const reviewLen = b.review?.length ?? 0;
+	const ch = reviewLen > 140 ? 360 : reviewLen ? 480 : 600, cw = ch / 1.5;
 	await drawCover(ctx, b, (W - cw) / 2, 150, cw, ch, 24);
 
 	ctx.fillStyle = C.ink;
 	ctx.textAlign = 'center';
 	ctx.font = `600 64px ${HEAD}`;
-	let y = text(ctx, b.title, W / 2, 850, 900, 72, 2);
+	let y = text(ctx, b.title, W / 2, 150 + ch + 100, 900, 72, 2);
 	ctx.font = `700 40px ${BODY}`;
 	ctx.fillStyle = C.muted;
 	ctx.fillText(b.author, W / 2, y + 10);
@@ -189,17 +191,23 @@ export async function bookCard(b: Book): Promise<Blob> {
 		y += 80;
 	}
 
-	if (b.review) {
-		ctx.font = `italic 400 36px ${BODY}`;
-		ctx.fillStyle = C.ink;
-		y = text(ctx, `“${b.review.replace(/\s+/g, ' ').trim()}”`, W / 2, y + 30, 860, 48, 3);
-	}
-
 	const when = b.started_on && b.finished_on ? `${fmtDate(b.started_on)} – ${fmtDate(b.finished_on)}` : b.finished_on ? fmtDate(b.finished_on) : b.read_year ? String(b.read_year) : '';
 	if (when) {
 		ctx.font = `700 30px ${BODY}`;
 		ctx.fillStyle = C.muted;
-		ctx.fillText(when, W / 2, Math.min(y + 50, H - 130));
+		ctx.fillText(when, W / 2, y + 20);
+		y += 60;
+	}
+
+	// The review gets whatever lines fit above the logo; text() ellipsises the rest.
+	if (b.review) {
+		const lineH = 48, first = y + 40, bottom = H - 140;
+		const lines = Math.floor((bottom - first) / lineH) + 1;
+		if (lines > 0) {
+			ctx.font = `italic 400 36px ${BODY}`;
+			ctx.fillStyle = C.ink;
+			text(ctx, `“${b.review.replace(/\s+/g, ' ').trim()}”`, W / 2, first, 860, lineH, Math.min(lines, 6));
+		}
 	}
 
 	await brand(ctx, W, H - 50);
