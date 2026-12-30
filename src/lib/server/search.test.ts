@@ -24,4 +24,14 @@ assert.match(m[0].cover_url!, /isbn\/123-M/);
 // Different books stay separate.
 assert.equal(mergeHits([hit({}), hit({ title: 'Saving 6' })]).length, 2);
 
+// Junk and author-less hits are dropped; popular books rank first.
+m = mergeHits([
+	hit({ title: 'Harry Potter -kokkauskirja', author: 'Joanna Farrow' }),
+	hit({ title: 'Harry Potter : Värityskirja', author: '' }),
+	hit({ title: 'Harry Potter', author: 'J. K. Rowling', junk: true }),
+	hit({ title: 'Exploring Harry Potter', author: 'Elizabeth Schafer', weight: 1 }),
+	hit({ source: 'Open Library', title: "Harry Potter and the Philosopher's Stone", author: 'J. K. Rowling', weight: 16 })
+]);
+assert.deepEqual(m.map((h) => h.title), ["Harry Potter and the Philosopher's Stone", 'Exploring Harry Potter']);
+
 console.log('search: ok');
