@@ -8,6 +8,8 @@
 	import Cover from '#lib/components/Cover.svelte';
 	import Illustration from '#lib/components/Illustration.svelte';
 	import Stars from '#lib/components/Stars.svelte';
+	import ShareDialog from '#lib/components/ShareDialog.svelte';
+	import { bookCard } from '#lib/share.ts';
 
 	let { data, form } = $props();
 	const b = $derived(data.book);
@@ -80,6 +82,9 @@
 					<button class="btn" onclick={() => (finishing = true)}>Merkitse luetuksi</button>
 				{/if}
 				<button class="btn ghost" onclick={() => (editing = true)}>Muokkaa</button>
+				{#if b.status === 'read' || b.status === 'dnf'}
+					<ShareDialog make={() => bookCard(b)} filename="lukumato-{b.id}.png" title={b.title} />
+				{/if}
 			</div>
 		</div>
 	</article>

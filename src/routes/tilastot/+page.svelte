@@ -5,7 +5,8 @@
 	import BookCard from '#lib/components/BookCard.svelte';
 	import FilterForm from '#lib/components/FilterForm.svelte';
 	import Illustration from '#lib/components/Illustration.svelte';
-	import Stars from '#lib/components/Stars.svelte';
+	import ShareDialog from '#lib/components/ShareDialog.svelte';
+	import { recapCard } from '#lib/share.ts';
 
 	let { data, form } = $props();
 	const t = $derived(data.totals);
@@ -16,6 +17,8 @@
 	const genreMax = $derived(Math.max(1, ...data.genres.map((g) => g.n)));
 	const reached = $derived(data.goal != null && t.books >= data.goal);
 	let editingGoal = $state(false);
+	let topN = $state<5 | 10>(5);
+	const recap = $derived(() => recapCard({ year: data.year!, totals: data.totals, byMonth: data.byMonth, genres: data.genres, top: data.top }, topN));
 </script>
 
 <header class="head">
@@ -30,6 +33,18 @@
 		</div>
 	</FilterForm>
 </header>
+
+{#if data.year && t.books}
+	<div class="recap">
+		<ShareDialog make={recap} filename="lukumato-{data.year}.png" title="Lukuvuoteni {data.year}" label="Vuoden {data.year} recap">
+			<div class="seg" role="radiogroup" aria-label="Top-lista">
+				{#each [5, 10] as const as n (n)}
+					<label><input type="radio" name="topn" value={n} bind:group={topN} /><span>Top {n}</span></label>
+				{/each}
+			</div>
+		</ShareDialog>
+	</div>
+{/if}
 
 <div class="tiles">
 	<div class="tile" style:background="var(--peach)"><span class="n">{t.books}</span><span>kirjaa</span></div>
@@ -115,7 +130,7 @@
 	{#if data.top.length}
 		<section>
 			<h2>Parhaiksi arvioidut</h2>
-			<div class="grid">{#each data.top as b (b.id)}<BookCard book={b} />{/each}</div>
+			<div class="grid">{#each data.top.slice(0, 5) as b (b.id)}<BookCard book={b} />{/each}</div>
 		</section>
 	{/if}
 
@@ -131,6 +146,12 @@
 	.head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
 	.head :global(.filters) { margin: 0; }
 	section { margin-top: 1.4rem; }
+	.recap { margin-top: 0.8rem; }
+	.seg { display: flex; gap: 0.4rem; }
+	.seg input { position: absolute; opacity: 0; width: 1px; min-height: 0; }
+	.seg span { display: inline-block; padding: 0.35em 1em; border-radius: 999px; border: 2px solid var(--line); font-weight: 700; cursor: pointer; }
+	.seg input:checked + span { background: var(--yellow); border-color: var(--text); color: var(--ink); }
+	.seg input:focus-visible + span { outline: 3px solid var(--peach-dark); }
 	.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.8rem; margin-top: 1rem; }
 	.tile { color: var(--ink); border-radius: var(--radius); padding: 1rem; display: flex; flex-direction: column; border: 2px solid var(--text); box-shadow: 0 3px 0 var(--text); font-weight: 700; }
 	.n { font: 600 2rem var(--font-head); }

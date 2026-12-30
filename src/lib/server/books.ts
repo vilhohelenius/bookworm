@@ -130,7 +130,7 @@ export async function stats(user: string, year: number | null) {
 		p(`SELECT COALESCE(genre, 'muu') AS genre, COUNT(*) AS n FROM books WHERE ${read} GROUP BY 1 ORDER BY n DESC`),
 		p(`SELECT author, COUNT(*) AS n, AVG(rating) AS avg FROM books WHERE ${read}
 			GROUP BY author ORDER BY n DESC, avg DESC LIMIT 5`),
-		p(`SELECT ${COLS} FROM books WHERE ${read} AND rating IS NOT NULL ORDER BY rating DESC, finished_on DESC LIMIT 5`),
+		p(`SELECT ${COLS} FROM books WHERE ${read} AND rating IS NOT NULL ORDER BY rating DESC, finished_on DESC LIMIT 10`),
 		p(`SELECT ${COLS} FROM books WHERE ${read} AND pages IS NOT NULL ORDER BY pages DESC LIMIT 1`),
 		p(`SELECT ${COLS} FROM books WHERE ${read} AND pages IS NOT NULL ORDER BY pages ASC LIMIT 1`)
 	]);
