@@ -1,6 +1,8 @@
 # Lukumato: toteutussuunnitelma
 
 > **Hyväksytty 2026-12-30.** Nimi: **Lukumato** (repo `bookworm`, README englanniksi). Arvosana 0–10 puolen pisteen tarkkuudella. Käyttöliittymä suomeksi. Ikoni: söpö mato lukulaseilla, iPhonen kotinäyttöön lisättävä (apple-touch-icon + manifest).
+>
+> **Toteutuksessa muuttui:** hostaus on Cloudflare Workers (static assets) Pagesin sijaan, koska SvelteKitin Cloudflare-adapteri tukee nykyään vain Workersia. Osoite: https://lukumato.vilho-helenius.workers.dev. GitHub-pushit deployaa Workers Builds.
 
 Sovellus luettujen kirjojen ja lukulistan seurantaan. Mobiili edellä, toimii myös työpöydällä. Data tallentuu Cloudflare D1:een, joten sama kirjasto näkyy kaikilla laitteilla.
 
