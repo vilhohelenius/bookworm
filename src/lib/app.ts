@@ -62,3 +62,10 @@ export const fmtDate = (d: string | null) => {
 	const [y, m, day] = d.split('-').map(Number);
 	return `${day}.${m}.${y}`;
 };
+
+/**
+ * Finna's cover service rate-limits pages that load many covers at once, so its covers go through our
+ * proxy (retries, edge cache). Other hosts are loaded directly.
+ */
+export const coverSrc = (url: string) =>
+	/^https:\/\/(api\.|www\.)?finna\.fi\//.test(url) ? `/api/cover?u=${encodeURIComponent(url)}` : url;

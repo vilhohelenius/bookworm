@@ -1,15 +1,20 @@
 <script lang="ts">
-	import { genre, type Book } from '#lib/app.ts';
+	import { coverSrc, genre, type Book } from '#lib/app.ts';
 	import Illustration from './Illustration.svelte';
 
 	let { book }: { book: Pick<Book, 'title' | 'cover_url' | 'genre'> } = $props();
 	let broken = $state(false);
+	// A new cover URL (e.g. picked from search) gets a fresh chance to load.
+	$effect(() => {
+		book.cover_url;
+		broken = false;
+	});
 	const g = $derived(genre(book.genre));
 </script>
 
 <div class="cover" style:background={g.color}>
 	{#if book.cover_url && !broken}
-		<img src={book.cover_url} alt="" loading="lazy" referrerpolicy="no-referrer" onerror={() => (broken = true)} />
+		<img src={coverSrc(book.cover_url)} alt="" loading="lazy" referrerpolicy="no-referrer" onerror={() => (broken = true)} onload={(e) => (e.currentTarget as HTMLImageElement).naturalWidth < 10 && (broken = true)} />
 	{:else}
 		<Illustration name={g.key} size="70%" />
 	{/if}

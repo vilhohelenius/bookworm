@@ -24,6 +24,14 @@ export async function createBook(user: string, b: BookInput) {
 	return row!.id;
 }
 
+/** Inserts many books in one D1 batch (atomic). */
+export async function createBooks(user: string, books: BookInput[]) {
+	const stmt = db().prepare(
+		`INSERT INTO books (user_email, ${FIELDS.join(', ')}) VALUES (?, ${FIELDS.map(() => '?').join(', ')})`
+	);
+	await db().batch(books.map((b) => stmt.bind(user, ...FIELDS.map((f) => b[f]))));
+}
+
 export async function updateBook(user: string, id: number, b: Partial<BookInput>) {
 	const keys = FIELDS.filter((f) => f in b);
 	if (!keys.length) return;
@@ -55,7 +63,7 @@ export type BookFilter = {
 
 const SORTS: Record<string, string> = {
 	// Books with only a year sort by that year; exact dates win inside a year.
-	date: "read_year DESC NULLS LAST, finished_on DESC NULLS LAST, created_at DESC",
+	date: "read_year DESC NULLS LAST, finished_on DESC NULLS LAST, series COLLATE NOCASE, series_no, created_at DESC",
 	rating: 'rating DESC NULLS LAST, title',
 	title: 'title COLLATE NOCASE',
 	author: 'author COLLATE NOCASE, series, series_no, title',

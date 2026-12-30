@@ -26,7 +26,8 @@ const BODY = 'Nunito, system-ui, sans-serif';
 const loadImage = (src: string) =>
 	new Promise<HTMLImageElement | null>((resolve) => {
 		const img = new Image();
-		img.onload = () => resolve(img);
+		// Finna's 'no cover' answer is a 1×1 GIF.
+		img.onload = () => resolve(img.naturalWidth < 10 ? null : img);
 		img.onerror = () => resolve(null);
 		img.src = src;
 	});
